@@ -1,0 +1,206 @@
+/* Design system: exact project colors, typefaces, spacing, and corner radii. */
+:root {
+  --color-primary: #FFC300;
+  --color-secondary: #7E6B8F;
+  --color-accent: #DA3E52;
+  --color-neutral: #A3D9FF;
+  --color-highlight: #96E6B3;
+  --color-background: color-mix(in srgb, var(--color-neutral) 10%, black);
+  --color-text-dark: var(--color-neutral);
+  --color-text-light: white;
+  --font-primary: 'Bungee', sans-serif;
+  --font-secondary: 'IBM Plex Mono', monospace;
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* Reset: use predictable sizing and remove the browser's default page margin. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text-dark);
+  font-family: var(--font-secondary);
+}
+
+button {
+  font: inherit;
+}
+
+/* Page layout: stack all four sections in one centered, phone-like column. */
+.phone-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 92vw;
+  max-width: 440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--spacing-lg) 0;
+}
+
+/* Heading: Bungee is reserved for the instruction at the top of the column. */
+.page-header {
+  margin-bottom: var(--spacing-md);
+  text-align: center;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: var(--color-highlight);
+  font-family: var(--font-primary);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Number display: a non-editable, high-contrast readout matching the keypad width. */
+#number-display {
+  width: 100%;
+  min-height: 64px;
+  margin-bottom: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  border: 3px solid var(--color-secondary);
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral);
+  color: #000000;
+  font-family: var(--font-secondary);
+  font-size: clamp(1.25rem, 6vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* Keypad: three equal columns, with Clear, 0, and Backspace in the bottom row. */
+#keypad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+/* Controls: keypad buttons share a class for the later reshuffle. */
+.key,
+.phone-button {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  border: 3px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease,
+    color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.key {
+  background: var(--color-primary);
+  color: #000000;
+  font-family: var(--font-secondary);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.key-clear,
+.key-backspace {
+  background: var(--color-accent);
+}
+
+/* Phone control: center the handset in a matching green ring below the keypad. */
+.phone-button {
+  width: 64px;
+  aspect-ratio: 1;
+  margin: var(--spacing-md) auto 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-highlight);
+}
+
+/* Interaction states: make pointer, press, and keyboard focus feedback unmistakable. */
+.key:hover,
+.phone-button:hover {
+  transform: scale(1.05);
+}
+
+.key:hover {
+  border-color: var(--color-secondary);
+}
+
+.key:active,
+.phone-button:active {
+  background: var(--color-secondary);
+  transform: scale(0.95);
+}
+
+.key:active {
+  color: var(--color-text-light);
+}
+
+.key:focus-visible,
+.phone-button:focus-visible {
+  outline: 4px solid var(--color-highlight);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 7px #000000;
+}
+
+/* Mobile layout: center the full stack in the visible viewport and allow short screens to scroll. */
+@media (max-width: 480px) {
+  .phone-entry {
+    justify-content: center;
+    min-height: 100dvh;
+    padding: var(--spacing-md) 0;
+  }
+
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+
+  #keypad {
+    gap: var(--spacing-xs);
+  }
+}
+
+/* Desktop layout: at 1200px the column is one third of the viewport width. */
+@media (min-width: 900px) {
+  .phone-entry {
+    width: 33.333vw;
+    padding: var(--spacing-xl) 0;
+  }
+
+  .page-header {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .page-header h1 {
+    font-size: 2.5rem;
+  }
+
+  #number-display {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .key,
+  .phone-button {
+    min-height: 64px;
+  }
+}
+
+/* Motion preference: keep interaction feedback while removing animated transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .key,
+  .phone-button {
+    transition: none;
+  }
+}
